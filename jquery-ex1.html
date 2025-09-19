@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+    <div>
+            <h1>header 1</h1>
+    <h1>header 2</h1>
+    <h1>header 3</h1>
+    <h1>header <span>4</span></h1>
+    </div>
+
+    <script>
+        // h1만 선택
+        // $(
+        //     () => {
+        //         const headers = $("h1");
+        //         for (let index = 0; index < headers.length; index++) {
+        //             if(index % 2 == 1){
+        //                 const element = headers.get(index);
+        //                 $(element).css('backgroundColor', 'yellow');
+        //             }
+                    
+        //         }
+        //     }
+        // )
+
+         // div의 자식 h1만 선택
+                $(
+            () => {
+                $("h1").each(
+                    (index, item) => {
+                        if(index % 2 == 1){
+                            $(item).css({
+                                color:"red",
+                                backgroundColor : "yellow"
+                            }
+                        )
+                            console.log($(item).text());
+                        }else{
+                            $(item).html("<span>span</span>");
+                        }
+                    }
+                )
+            }
+        )
+
+    // $(
+    //     () => {
+    //          $("#container>h1:nth-child(even)").css("backgroundColor", "yellowgreen");
+    //     }
+    // )
+    </script>
+</body>
+</html>

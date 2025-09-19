@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>라디오 버튼을 선택하면 이미지가 변경됩니다.</h1>
+    <hr>
+    <form action="">
+        <input type="radio" name="tools" id="eclipse" onchange="changeImage()">
+        <label for="eclipse">eclipse</label>
+        <input type="radio" name="tools" id="vscode" onchange="changeImage()">
+        <label for="vscode">vscode</label>
+        <input type="radio" name="tools" id="intellij" onchange="changeImage()">
+        <label for="intellij">intellij</label>
+        <input type ="button" onclick="changeImage()" value="선택">
+    </form>
+    <img id='img' src="" alt='img'>
+    <!-- <img id='img' src="" alt=""> -->
+    <script>
+        function changeImage() {
+            //어떤 것이 선택되었는지 알아낸다.
+            let selected = document.querySelector('input[name="tools"]:checked')
+            console.log(selected);
+            // 선택된 index를 이용해서 해당 이미지를 랜더링한다.
+
+            let img = document.getElementById("img")
+            if(selected.id === 'eclipse'){
+                img.src = "image/eclipse.jpg";
+            }else if(selected.id === 'vscode' ){
+                img.src = "image/vscode.jpg";
+            }else{
+                img.src = "image/intellij.jpg";
+            }
+        }
+
+
+    </script>
+</body>
+</html>

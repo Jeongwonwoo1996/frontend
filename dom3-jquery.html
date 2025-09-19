@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <title>Document</title>
+    <style>
+        body {
+            border: 1px solid red;
+        }
+    </style>
+    <script>
+        let count = 0;
+        function createDiv() {
+            $('<div>') // 새로운 div 생성
+                .html("새로 만들어진 div 입니다. " + (++count))
+                .attr('class', 'myDiv')
+                .css('backgroundColor', 'yellow')
+                .on('click', function (e) {
+                    $(e.target).remove();   // 자기 자신 제거
+                    console.log(e.target, e.type);
+                })
+                .appendTo('body'); // body 마지막에 추가
+        }
+
+
+
+        function removeDiv() {
+            let child = document.getElementById("myDiv");
+            let parent = child.parentElement;
+            parent.removeChild(child);
+
+        }
+
+        function changeColor() {
+            document.body.style.backgroundColor = "yellow";
+        }
+
+        function search(e) {
+            e.preventDefault();
+            console.log("검색 결과를 출력합니다.");
+            return false;
+        }
+
+    </script>
+</head>
+
+<body ondblclick="changeColor()">
+    <h1>DOM 객체 동적 추가</h1>
+    <hr>
+    <div>Dom 트리에 새로 만든 Dom 객체를 추가하는 예제</div>
+    <a href="javascript:createDiv()">DIV 생성</a>
+    <a href="https://www.naver.com" onclick="return false">naver</a>
+    <a href="https://www.naver.com" onclick="event.preventDefault()">naver</a>
+
+
+    <form action="#">
+        검색할 키워드 <input type="text" name="id">
+        <input type="submit" value="검색" onclick="search(event)">
+    </form>
+</body>
+
+</html>

@@ -1,0 +1,24 @@
+version: "3.7"
+services:
+  # 컨테이너 이름
+  mydb:
+    image: mysql
+    # networks: 
+    #   - my-network
+    volumes:
+      - C:/users/wd/data:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: 1234
+      MYSQL_DATABASE: testdb 
+      MYSQL_USER: testuser
+      MYSQL_PASSWORD: user1234
+    ports:
+      - 3307:3306
+    # 컨테이너 이름
+  app:
+    image: zkjjx/myapp:/latest
+      # networks:
+      # - my-network
+
+
+# volumes:

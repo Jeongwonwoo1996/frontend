@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    value: [ a, b, c]
+  anything:
+      - a
+      - b
+      - c 
+---
+mysql:
+  datasource:
+    value: [ a, b, c]
+  test: true
+  test1: false
+  anything:
+      - a
+      - b
+      - c 
+
+
+#spring.datasource.min-idle=1
+#spring.datasource.max-idle=10
+#spring.datasource.max-active=10
